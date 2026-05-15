@@ -1,0 +1,22 @@
+node_modules
+.turbo
+dist
+.env
+.env.local
+*.log
+bun.lock
+coverage
+
+# macOS
+.DS_Store
+
+# Playwright
+playwright-report
+test-results
+
+# Encore
+encore.app
+
+# IDE
+.idea
+.vscode/settings.json

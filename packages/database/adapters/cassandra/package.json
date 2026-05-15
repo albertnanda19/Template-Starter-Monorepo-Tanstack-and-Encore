@@ -1,0 +1,22 @@
+{
+  "name": "@repo/database-cassandra",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./adapter": "./src/adapter.ts",
+    "./config": "./src/config.ts"
+  },
+  "dependencies": {
+    "@repo/database": "*",
+    "@repo/logger": "*",
+    "cassandra-driver": "^4.9.0"
+  },
+  "devDependencies": {
+    "@repo/biome-config": "workspace:*",
+    "@repo/typescript-config": "workspace:*",
+    "@types/node": "^25"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://biomejs.dev/schemas/1.9.4/schema.json",
+  "extends": ["./packages/biome-config/biome.json"],
+  "files": {
+    "include": [
+      "apps/**/*.ts",
+      "apps/**/*.tsx",
+      "packages/**/*.ts",
+      "packages/**/*.tsx"
+    ],
+    "ignore": ["node_modules", "dist", ".turbo", "coverage"]
+  }
+}

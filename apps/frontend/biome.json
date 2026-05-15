@@ -1,0 +1,6 @@
+{
+  "extends": ["../../packages/biome-config/biome.json"],
+  "files": {
+    "ignore": ["public/", "src/routeTree.gen.ts"]
+  }
+}
