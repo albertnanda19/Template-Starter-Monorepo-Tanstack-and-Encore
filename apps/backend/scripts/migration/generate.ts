@@ -135,10 +135,10 @@ function validateArgs(args: Args): void {
     process.exit(1);
   }
 
-  // Validate service name
-  if (!/^[a-z0-9_]+$/.test(args.service)) {
+  // Validate service name (allows kebab-case, snake_case, lowercase, numbers)
+  if (!/^[a-z0-9_-]+$/.test(args.service)) {
     console.error(
-      `❌ Error: Service name must only contain lowercase letters, numbers, and underscores. Got: "${args.service}"`,
+      `❌ Error: Service name must only contain lowercase letters, numbers, hyphens, and underscores. Got: "${args.service}"`,
     );
     process.exit(1);
   }
