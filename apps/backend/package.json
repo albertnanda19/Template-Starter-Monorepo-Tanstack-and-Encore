@@ -10,7 +10,11 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "migration:validate": "bun run scripts/migration/validate.ts",
-    "migration:status": "bun run scripts/migration/status.ts"
+    "migration:status": "bun run scripts/migration/status.ts",
+    "seed": "bun run scripts/seed/index.ts",
+    "seed:dev": "bun run scripts/seed/index.ts --env development --verbose",
+    "seed:test": "bun run scripts/seed/index.ts --env test --verbose",
+    "seed:fresh": "bun run scripts/seed/index.ts --env development --truncate --verbose"
   },
   "dependencies": {
     "@repo/api-types": "workspace:*",
@@ -21,6 +25,7 @@
     "@repo/logger": "workspace:*",
     "@repo/utils": "workspace:*",
     "@sentry/node": "^10.53.1",
+    "drizzle-orm": "^0.45.2",
     "hono": "^4"
   },
   "devDependencies": {

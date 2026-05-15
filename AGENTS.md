@@ -390,5 +390,26 @@ shared/
 
 ---
 
-*Last updated: initial setup*
+## 17. SEEDER RULES
+
+- ALWAYS place seeder files inside `apps/backend/scripts/seed/seeders/`.
+- ALWAYS extend `BaseSeeder` for every new seeder class.
+- ALWAYS place data factory functions inside `apps/backend/scripts/seed/data/`.
+- ALWAYS set a unique `order` number per seeder. Order determines execution sequence.
+  Lower order runs first. Seeders that have dependencies must have higher order numbers.
+  Example: if UsersSeeder is order 1, PostsSeeder (depends on users) must be order 2.
+- ALWAYS register new seeders in `apps/backend/scripts/seed/index.ts`.
+- NEVER use random data in seeders. Data must be deterministic and predictable.
+- NEVER run seeders in production. Seeders are for development and test only.
+- ALWAYS provide both `development` and `test` data sets in data factory functions.
+- Test data MUST be minimal (3-5 records) and predictable for use in integration tests.
+- ALWAYS update Drizzle schema before writing seeder if new tables are involved.
+- Available commands:
+  - `bun seed:dev` → seed development data (verbose)
+  - `bun seed:test` → seed test data (verbose)
+  - `bun seed:fresh` → truncate all + seed development data
+
+---
+
+*Last updated: seeder system setup*
 *This file MUST be updated whenever new architectural decisions are made.*
