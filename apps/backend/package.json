@@ -8,7 +8,9 @@
     "build": "tsc",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "migration:validate": "bun run scripts/migration/validate.ts",
+    "migration:status": "bun run scripts/migration/status.ts"
   },
   "dependencies": {
     "@repo/api-types": "workspace:*",
@@ -25,7 +27,9 @@
     "@repo/biome-config": "workspace:*",
     "@repo/typescript-config": "workspace:*",
     "@types/node": "^22",
+    "@types/pg": "^8",
     "@vitest/coverage-v8": "^4.1.6",
+    "pg": "^8",
     "tsx": "^4",
     "vitest": "^4.1.6"
   }

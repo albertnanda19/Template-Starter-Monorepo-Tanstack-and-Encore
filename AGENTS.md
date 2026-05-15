@@ -240,7 +240,8 @@ shared/
   - ALWAYS use Drizzle ORM for queries. NEVER write raw SQL strings directly.
   - Exception: complex queries where Drizzle cannot express the SQL. Use `sql` template literal.
   - ALWAYS define schema in `packages/database/adapters/postgres/src/schema/`.
-  - ALWAYS run `bun db:generate` after changing schema, NEVER manually edit migration files.
+  - ALWAYS keep the Drizzle schema in sync with SQL migration files. Never use Drizzle Kit for migrations.
+  - NEVER run `bun db:generate` or `bun db:migrate`. All migrations are managed by Encore.
 - Redis RULES:
   - ALWAYS use `RedisCache` class from `@repo/database-redis/cache` for caching operations.
   - ALWAYS set TTL for cached values. NEVER cache without expiration.
@@ -367,6 +368,25 @@ shared/
 - ALWAYS use database indexes for frequently queried fields.
 - ALWAYS use connection pooling. Never create new connections per request.
 - NEVER do N+1 queries. Always batch or join.
+
+---
+
+## 16. MIGRATION RULES
+
+- ALWAYS use Encore native SQL migration system. NEVER use Drizzle Kit for migrations.
+- Migration files MUST be placed inside `apps/backend/src/{service-name}/migrations/`.
+- Migration filename MUST follow the format: `{number}_{description}.up.sql`.
+  - Number MUST be sequential starting from 1 with no gaps.
+  - Description MUST use snake_case.
+  - Example: `1_create_users.up.sql`, `2_add_users_index.up.sql`
+- NEVER skip migration numbers. If migration 3 exists, migration 4 must come next.
+- NEVER modify an existing migration file after it has been applied.
+  Always create a new migration file for changes.
+- NEVER delete migration files.
+- ALWAYS update the Drizzle schema in `packages/database/adapters/postgres/src/schema/`
+  to reflect changes made in migration SQL files.
+- ALWAYS run `bun migration:validate` after creating new migration files.
+- Drizzle schema is for QUERYING ONLY. Never run `bun db:generate` or `bun db:migrate`.
 
 ---
 
