@@ -9,6 +9,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
+    "migration:generate": "bun run scripts/migration/generate.ts",
+    "migration:list": "bun run scripts/migration/list.ts",
     "migration:validate": "bun run scripts/migration/validate.ts",
     "migration:status": "bun run scripts/migration/status.ts",
     "seed": "bun run scripts/seed/index.ts",

@@ -385,6 +385,14 @@ shared/
 - NEVER delete migration files.
 - ALWAYS update the Drizzle schema in `packages/database/adapters/postgres/src/schema/`
   to reflect changes made in migration SQL files.
+### Generating Migration Files
+- ALWAYS use the migration generator to create new migration files:
+  `bun migration:generate --service <service> --name <name>`
+- NEVER create migration files manually to avoid numbering mistakes.
+- ALWAYS run `bun migration:validate` after generating to verify correctness.
+- ALWAYS fill in the TODO sections in generated files before committing.
+- NEVER commit a migration file that still has unfilled TODO comments.
+- ALWAYS run `bun migration:list` to see existing migrations before creating new ones.
 - ALWAYS run `bun migration:validate` after creating new migration files.
 - Drizzle schema is for QUERYING ONLY. Never run `bun db:generate` or `bun db:migrate`.
 
