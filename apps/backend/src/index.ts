@@ -1,13 +1,25 @@
+import { logger } from "@repo/logger";
 import { Hono } from "hono";
 import { health } from "./health/health";
-import { initSentry } from "./lib/sentry";
 import { initDatabase } from "./lib/database";
+import { initSentry } from "./lib/sentry";
+import { shutdownManager } from "./lib/shutdown";
 
-initSentry();
+async function bootstrap(): Promise<void> {
+  // Initialize shutdown manager FIRST before anything else
+  shutdownManager.listen();
 
-// Initialize database connections (non-blocking on startup)
-initDatabase().catch((err) => {
-  console.error("[App] Failed to initialize database connections:", err);
+  initSentry();
+
+  // Initialize database connections (non-blocking on startup)
+  await initDatabase();
+
+  logger.info("Application started successfully");
+}
+
+bootstrap().catch((error) => {
+  console.error("Failed to start application:", error);
+  process.exit(1);
 });
 
 const app = new Hono();

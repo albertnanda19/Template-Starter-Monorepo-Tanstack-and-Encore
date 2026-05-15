@@ -411,5 +411,26 @@ shared/
 
 ---
 
-*Last updated: seeder system setup*
+## 18. GRACEFUL SHUTDOWN RULES
+
+- ALWAYS register cleanup logic via `shutdownManager` from
+  `apps/backend/src/lib/shutdown.ts`. NEVER use `process.on("SIGTERM")` directly
+  anywhere else in the codebase.
+- ALWAYS call `shutdownManager.listen()` as the FIRST thing in the app bootstrap,
+  before any other initialization.
+- ALWAYS assign meaningful `priority` numbers to shutdown handlers:
+  - Priority 1-4: Active request draining (HTTP, WebSocket)
+  - Priority 5-9: Message queue / PubSub unsubscriptions
+  - Priority 10-19: Database connections
+  - Priority 20+: Logging flush, telemetry
+- ALWAYS set a reasonable `timeout` per handler. Never set timeout to 0 or Infinity.
+- NEVER call `process.exit()` directly anywhere outside of ShutdownManager.
+- ALWAYS register a shutdown handler when creating a new long-lived resource
+  (database connection, message queue consumer, cron job, etc).
+- New resources that need shutdown handlers must be registered in their
+  respective `lib/{resource}.ts` file, NOT in the entry point.
+
+---
+
+*Last updated: graceful shutdown system*
 *This file MUST be updated whenever new architectural decisions are made.*

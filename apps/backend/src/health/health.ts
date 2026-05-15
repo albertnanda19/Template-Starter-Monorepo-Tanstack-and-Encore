@@ -1,10 +1,12 @@
 import type { ApiResponse } from "@repo/api-types";
 import type { DatabaseHealth } from "@repo/database";
 import { connectionManager } from "../lib/database";
+import { shutdownManager } from "../lib/shutdown";
 
 type HealthData = {
   uptime: number;
   timestamp: string;
+  isShuttingDown: boolean;
   databases: Array<{
     name: string;
     type: string;
@@ -20,6 +22,21 @@ type HealthData = {
  * Returns the current health status of the service including database connectivity.
  */
 export async function health(): Promise<ApiResponse<HealthData>> {
+  // If shutting down, return 503 immediately
+  if (shutdownManager.shuttingDown) {
+    return {
+      status: 503,
+      message: "Service is shutting down",
+      data: {
+        uptime: process.uptime(),
+        timestamp: new Date().toISOString(),
+        isShuttingDown: true,
+        databases: [],
+        overall: "unhealthy",
+      },
+    };
+  }
+
   const databases = await connectionManager.healthCheckAll();
 
   const dbStatuses = databases.map((db: DatabaseHealth) => ({
@@ -30,7 +47,7 @@ export async function health(): Promise<ApiResponse<HealthData>> {
     error: db.error,
   }));
 
-  const connectedCount = dbStatuses.filter((db) => db.status === "connected").length;
+  const _connectedCount = dbStatuses.filter((db) => db.status === "connected").length;
   const errorCount = dbStatuses.filter((db) => db.status === "error").length;
   const totalCount = dbStatuses.length;
 
@@ -54,6 +71,7 @@ export async function health(): Promise<ApiResponse<HealthData>> {
     data: {
       uptime: process.uptime(),
       timestamp: new Date().toISOString(),
+      isShuttingDown: shutdownManager.shuttingDown,
       databases: dbStatuses,
       overall,
     },

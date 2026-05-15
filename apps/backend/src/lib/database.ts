@@ -3,6 +3,7 @@ import { PostgresAdapter } from "@repo/database-postgres/adapter";
 import { RedisAdapter } from "@repo/database-redis/adapter";
 import { backendEnv } from "@repo/env/backend";
 import { logger } from "@repo/logger";
+import { shutdownManager } from "./shutdown";
 
 export function setupDatabase(): void {
   // ── PostgreSQL ────────────────────────────────────
@@ -33,7 +34,19 @@ export function setupDatabase(): void {
 export async function initDatabase(): Promise<void> {
   setupDatabase();
   await connectionManager.connectAll();
+  registerDatabaseShutdown();
   logger.info("[Database] All connections initialized");
+}
+
+export function registerDatabaseShutdown(): void {
+  shutdownManager.register({
+    name: "DatabaseConnections",
+    priority: 10,
+    timeout: 10000,
+    handler: async () => {
+      await connectionManager.disconnectAll();
+    },
+  });
 }
 
 export { connectionManager };
